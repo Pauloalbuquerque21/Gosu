@@ -1,0 +1,5 @@
+class Segurado{
+    var _nome : String as Nome
+    var _endereco : Endereco as Endereco
+    var _desconto : BigDecimal as Desconto
+}

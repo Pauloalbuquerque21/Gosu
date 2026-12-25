@@ -1,0 +1,16 @@
+class Act{
+    function calculo(s:Segurado) {
+        var cidade = s?.Endereco?.Cidade
+        var cidadeExibicao = cidade?:"Cidade não informada"
+        //var nomeMaiusculo = s?.Nome?.toUpperCase() ?: "DESCONHECIDO"
+        var nome = s?.Nome?.toUpperCase()
+        var nomeMaiusculo = nome?:"DESCONHECIDO"
+        var valorFinal = 500bd - (s?.Desconto?: "0bd")
+
+        print("Cidade: ${cidade}")
+        print("Cidade Exibição: ${cidadeExibicao}")
+        print("Nome: ${nomeMaiusculo}")
+        print("Valor Final: ${valorFinal}")
+    }
+
+}
