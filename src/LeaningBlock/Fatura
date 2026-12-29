@@ -5,7 +5,7 @@ class Fatura {
     var _cliente : String as Cliente
     var _status : String as Status // "ABERTO", "PAGA", "VENCIDA"
     var _valor : BigDecimal as Valor
-    var _diasAtraso : int as Dias Atraso
+    var _diasAtraso : int as DiasAtraso
 
    construct(numero : String, cliente : String, status : String, valor : BigDecimal, diasAtraso : int){
         _numero = numero
@@ -21,7 +21,25 @@ var faturas : List<Fatura> = {
     new Fatura("F02", "Bruno", "PAGA", 300bd, 0),
     new Fatura("F03", "Ana", "VENCIDA", 1200bd, 15),
     new Fatura("F04", "Carla", "VENCIDA", 800bd, 5),
-    new Fatura("F05", "Bruno", "ABERTA", null, 0)
+    new Fatura("F05", "Bruno", "ABERTO", null, 0)
 }
+//Nível 1 - Filtragem e Busca
 
 var vencidas = faturas.where(\ f -> f.Status == "VENCIDA")
+var primeiraPendenteAna = faturas.firstWhere(\ f -> f.Cliente == "Ana" and f.Status != "PAGA")
+var amontValuerAbove600 = faturas.countWhere(\ f -> (f.Valor ?: 0bd) > 600bd)
+var numeros = faturas.map(\f->f.Numero)
+
+//Nível 2 - Verificações e Cálculos
+//Crie temValorNulo (boolean) verificando se existe alguma fatura com Valor == null.
+var temValorNulo = faturas.hasMatch(\f -> f.Valor == null)
+//Crie todasEmDia (boolean) verificando se todas as faturas têm DiasAtraso == 0.
+var todasEmDia = faturas.allMatch(\f -> f.DiasAtraso ==0)
+//sum: calcule o totalVencido (BigDecimal) somando o valor apenas das faturas "VENCIDA".
+var totalVencido = faturas.where(\f -> f.Status == "VENCIDA").sum(\f -> f.valor ?: 0bd)
+//axBy: encontre o objeto Fatura inteiro com o maior DiasAtraso (salve em piorAtraso).
+var piorAtraso = faturas.maxBy(\f -> f.DiasAtraso)
+
+//Nivel 3 - Encadeamento, Agrupamento e saída
+var NumberInvonces = faturas.map(\f -> f.Numero).where(\f -> f.Status == VENCIDA).orderByDescending(\f -> f.Valor)
+
