@@ -5,7 +5,7 @@ class Act{
         //var nomeMaiusculo = s?.Nome?.toUpperCase() ?: "DESCONHECIDO"
         var nome = s?.Nome?.toUpperCase()
         var nomeMaiusculo = nome?:"DESCONHECIDO"
-        var valorFinal = 500bd - (s?.Desconto?: "0bd")
+        var valorFinal = 500bd - (s?.Desconto?: 0bd)
 
         print("Cidade: ${cidade}")
         print("Cidade Exibição: ${cidadeExibicao}")
