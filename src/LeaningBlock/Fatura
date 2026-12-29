@@ -1,0 +1,27 @@
+uses java.math.BigDecimal
+
+class Fatura {
+    var _numero :String as Numero
+    var _cliente : String as Cliente
+    var _status : String as Status // "ABERTO", "PAGA", "VENCIDA"
+    var _valor : BigDecimal as Valor
+    var _diasAtraso : int as Dias Atraso
+
+   construct(numero : String, cliente : String, status : String, valor : BigDecimal, diasAtraso : int){
+        _numero = numero
+        _cliente = cliente
+        _status = status
+        _valor = valor
+        _diasAtraso = diasAtraso
+   }
+}
+
+var faturas : List<Fatura> = {
+    new Fatura("F01", "Ana", "ABERTO", 500bd, 0),
+    new Fatura("F02", "Bruno", "PAGA", 300bd, 0),
+    new Fatura("F03", "Ana", "VENCIDA", 1200bd, 15),
+    new Fatura("F04", "Carla", "VENCIDA", 800bd, 5),
+    new Fatura("F05", "Bruno", "ABERTA", null, 0)
+}
+
+var vencidas = faturas.where(\ f -> f.Status == "VENCIDA")
