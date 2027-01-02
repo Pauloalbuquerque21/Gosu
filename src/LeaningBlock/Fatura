@@ -24,22 +24,34 @@ var faturas : List<Fatura> = {
     new Fatura("F05", "Bruno", "ABERTO", null, 0)
 }
 //Nível 1 - Filtragem e Busca
-
+//where: crie uma variável vencidas contendo apenas as faturas com Status == "VENCIDA".
 var vencidas = faturas.where(\ f -> f.Status == "VENCIDA")
+//firstWhere: encontre a primeira fatura da cliente "Ana" que não esteja "PAGA" (salve em primeiraPendenteAna).
 var primeiraPendenteAna = faturas.firstWhere(\ f -> f.Cliente == "Ana" and f.Status != "PAGA")
+//countWhere: conte quantas faturas têm Valor maior que 600bd (dica: use ?: 0bd para não quebrar na F05!).
 var amontValuerAbove600 = faturas.countWhere(\ f -> (f.Valor ?: 0bd) > 600bd)
+//map: gere uma List<String> chamada numeros contendo apenas os números das faturas ("F01", "F02", ...).
 var numeros = faturas.map(\f->f.Numero)
 
 //Nível 2 - Verificações e Cálculos
 //Crie temValorNulo (boolean) verificando se existe alguma fatura com Valor == null.
 var temValorNulo = faturas.hasMatch(\f -> f.Valor == null)
 //Crie todasEmDia (boolean) verificando se todas as faturas têm DiasAtraso == 0.
-var todasEmDia = faturas.allMatch(\f -> f.DiasAtraso ==0)
+var todasEmDia = faturas.allMatch(\f -> f.DiasAtraso == 0)
 //sum: calcule o totalVencido (BigDecimal) somando o valor apenas das faturas "VENCIDA".
 var totalVencido = faturas.where(\f -> f.Status == "VENCIDA").sum(\f -> f.valor ?: 0bd)
 //axBy: encontre o objeto Fatura inteiro com o maior DiasAtraso (salve em piorAtraso).
 var piorAtraso = faturas.maxBy(\f -> f.DiasAtraso)
 
 //Nivel 3 - Encadeamento, Agrupamento e saída
-var NumberInvonces = faturas.map(\f -> f.Numero).where(\f -> f.Status == VENCIDA).orderByDescending(\f -> f.Valor)
+//orderByDescending + join: pegue os números das faturas "VENCIDA" ordenados do maior para o menor Valor, e junte tudo em uma única String separada por ", " (resultado esperado: "F03, F04").
+var numberInvonces = faturas
+.where(\f -> f.Status == "VENCIDA") // 1. Filtra (ainda é List<Fatura>)
+.orderByDescending(\f -> f.Valor) // 2. Ordena do maior para o menor Valor (List<Fatura>)
+.map(\f -> f.Numero)                // 3. Agora sim transforma em List<String>
+var resultOfJoin = numberInvonces.join(", ")
+
+
+
+
 
